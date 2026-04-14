@@ -5,10 +5,12 @@
 <title>Community Wellbeing Hub</title>
 
 <style>
+
+/* BODY */
 body {
   margin: 0;
+  font-family: Arial, sans-serif;
   background: #e2e8f0;
-  font-family: Arial;
 }
 
 /* FRAME */
@@ -19,19 +21,26 @@ body {
   box-shadow: 0 0 20px rgba(0,0,0,0.2);
 }
 
-/* NAV */
+/* NAVBAR */
 header {
   background: #2c7a7b;
-  color: white;
-  display: flex;
-  justify-content: space-between;
   padding: 20px;
+}
+
+nav {
+  text-align: center;
 }
 
 nav a {
   color: white;
-  margin-left: 20px;
+  margin: 0 15px;
+  text-decoration: none;
   cursor: pointer;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
 }
 
 /* HERO */
@@ -42,16 +51,16 @@ nav a {
   padding: 80px;
 }
 
-/* SECTION */
+/* SECTIONS */
 section {
   padding: 50px;
   text-align: center;
 }
 
-/* CARDS */
+/* SERVICES */
 .services {
   display: flex;
-  gap: 20px;
+  justify-content: space-around;
 }
 
 .card {
@@ -77,7 +86,7 @@ section {
   width: 60%;
 }
 
-/* FORM */
+/* FORMS */
 form {
   width: 400px;
   margin: auto;
@@ -110,12 +119,14 @@ button {
   box-shadow: 0 0 20px rgba(0,0,0,0.3);
 }
 
+/* FOOTER */
 footer {
   background: #2c7a7b;
   color: white;
   text-align: center;
   padding: 15px;
 }
+
 </style>
 </head>
 
@@ -124,8 +135,8 @@ footer {
 <div class="frame">
 
 <header>
-  <h2>Wellbeing Hub</h2>
   <nav>
+    <a onclick="scrollToSection('home')">Home</a>
     <a onclick="scrollToSection('services')">Services</a>
     <a onclick="scrollToSection('events')">Events</a>
     <a onclick="scrollToSection('news')">News</a>
@@ -134,70 +145,89 @@ footer {
   </nav>
 </header>
 
-<div class="hero">
+<!-- HOME -->
+<div id="home" class="hero">
   <h1>Community Wellbeing Hub</h1>
   <p>Supporting your health and wellbeing</p>
 </div>
 
 <!-- SERVICES -->
 <section id="services">
-  <h2>Services</h2>
+  <h2>Our Services</h2>
   <div class="services">
-    <div class="card">Mental Health</div>
-    <div class="card">Fitness</div>
-    <div class="card">Family Support</div>
+    <div class="card">
+      <h3>Mental Health</h3>
+      <p>Counselling and support</p>
+    </div>
+    <div class="card">
+      <h3>Physical Activity</h3>
+      <p>Fitness and wellbeing</p>
+    </div>
+    <div class="card">
+      <h3>Family Support</h3>
+      <p>Support for families</p>
+    </div>
   </div>
 </section>
 
 <!-- EVENTS -->
 <section id="events">
-  <h2>Events</h2>
+  <h2>Upcoming Events</h2>
+
   <div class="event">
-    Yoga Workshop - 25 April  
-    <br><button onclick="scrollToSection('booking')">Book Now</button>
+    Yoga Workshop - 25 April<br>
+    <button onclick="scrollToSection('booking')">Book Now</button>
   </div>
+
   <div class="event">
-    Seminar - 30 April  
-    <br><button onclick="scrollToSection('booking')">Book Now</button>
+    Wellbeing Seminar - 30 April<br>
+    <button onclick="scrollToSection('booking')">Book Now</button>
   </div>
+
 </section>
 
 <!-- NEWS -->
 <section id="news">
-  <h2>News</h2>
-  <div class="news">Community success story</div>
-  <div class="news">New programme launched</div>
+  <h2>Community News</h2>
+
+  <div class="news">Local success story: improved wellbeing</div>
+  <div class="news">New fitness programme launched</div>
+
 </section>
 
 <!-- BOOKING -->
 <section id="booking">
-  <h2>Book Event</h2>
+  <h2>Book an Event</h2>
+
   <form onsubmit="submitBooking(event)">
-    <input required placeholder="Name">
+    <input required placeholder="Full Name">
     <input required type="email" placeholder="Email">
 
     <select>
       <option>Yoga Workshop</option>
-      <option>Seminar</option>
+      <option>Wellbeing Seminar</option>
     </select>
 
     <button type="submit">Submit</button>
   </form>
+
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <h2>Contact</h2>
+  <h2>Contact Us</h2>
+
   <form onsubmit="submitContact(event)">
     <input placeholder="Name">
     <input type="email" placeholder="Email">
     <textarea placeholder="Message"></textarea>
     <button type="submit">Send</button>
   </form>
+
 </section>
 
 <footer>
-  <p>© 2026 Wellbeing Hub</p>
+  <p>© 2026 Community Wellbeing Hub</p>
 </footer>
 
 </div>
@@ -210,9 +240,11 @@ footer {
 
 <script>
 
-/* SCROLL */
+/* SCROLL NAVIGATION */
 function scrollToSection(id){
-  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 /* BOOKING */
