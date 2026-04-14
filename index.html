@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Wellbeing Hub</title>
+
+<style>
+body {
+  margin: 0;
+  background: #e2e8f0;
+  font-family: Arial;
+}
+
+/* FRAME */
+.frame {
+  width: 1200px;
+  margin: 30px auto;
+  background: white;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* NAV */
+header {
+  background: #2c7a7b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  background: #38b2ac;
+  color: white;
+  text-align: center;
+  padding: 80px;
+}
+
+/* SECTION */
+section {
+  padding: 50px;
+  text-align: center;
+}
+
+/* CARDS */
+.services {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  background: #f7fafc;
+  padding: 20px;
+  width: 30%;
+  border-radius: 10px;
+}
+
+/* EVENTS */
+.event {
+  background: #e6fffa;
+  padding: 20px;
+  margin: 10px auto;
+  width: 60%;
+}
+
+/* NEWS */
+.news {
+  background: #edf2f7;
+  padding: 20px;
+  margin: 10px auto;
+  width: 60%;
+}
+
+/* FORM */
+form {
+  width: 400px;
+  margin: auto;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+button {
+  padding: 10px;
+  background: #2c7a7b;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* POPUP */
+.popup {
+  display: none;
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+footer {
+  background: #2c7a7b;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+
+<header>
+  <h2>Wellbeing Hub</h2>
+  <nav>
+    <a onclick="scrollToSection('services')">Services</a>
+    <a onclick="scrollToSection('events')">Events</a>
+    <a onclick="scrollToSection('news')">News</a>
+    <a onclick="scrollToSection('booking')">Book</a>
+    <a onclick="scrollToSection('contact')">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Community Wellbeing Hub</h1>
+  <p>Supporting your health and wellbeing</p>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2>Services</h2>
+  <div class="services">
+    <div class="card">Mental Health</div>
+    <div class="card">Fitness</div>
+    <div class="card">Family Support</div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <h2>Events</h2>
+  <div class="event">
+    Yoga Workshop - 25 April  
+    <br><button onclick="scrollToSection('booking')">Book Now</button>
+  </div>
+  <div class="event">
+    Seminar - 30 April  
+    <br><button onclick="scrollToSection('booking')">Book Now</button>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <h2>News</h2>
+  <div class="news">Community success story</div>
+  <div class="news">New programme launched</div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <h2>Book Event</h2>
+  <form onsubmit="submitBooking(event)">
+    <input required placeholder="Name">
+    <input required type="email" placeholder="Email">
+
+    <select>
+      <option>Yoga Workshop</option>
+      <option>Seminar</option>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <form onsubmit="submitContact(event)">
+    <input placeholder="Name">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Wellbeing Hub</p>
+</footer>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <p id="popupText"></p>
+  <button onclick="closePopup()">OK</button>
+</div>
+
+<script>
+
+/* SCROLL */
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* BOOKING */
+function submitBooking(e){
+  e.preventDefault();
+  showPopup("Booking successful!");
+}
+
+/* CONTACT */
+function submitContact(e){
+  e.preventDefault();
+  showPopup("Message sent successfully!");
+}
+
+/* POPUP */
+function showPopup(msg){
+  document.getElementById("popupText").innerText = msg;
+  document.getElementById("popup").style.display = "block";
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
